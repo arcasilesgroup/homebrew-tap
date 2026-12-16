@@ -1,8 +1,8 @@
 class Spacebar < Formula
   desc "Native Quick Look previews for code and Markdown"
   homepage "https://github.com/arcasilesgroup/spacebar"
-  url "https://github.com/arcasilesgroup/spacebar/releases/download/v0.1.0/Spacebar-0.1.0.zip"
-  sha256 "605081b71a59b4f472a46242777da56126c25fa289cdeb0dbd0f7688be4e1a69"
+  url "https://github.com/arcasilesgroup/spacebar/releases/download/v0.1.1/Spacebar-0.1.1.zip"
+  sha256 "705bae8c8292a73347d53753884239b54e2db88f85a28665123606aa68dcabc8"
   license "Apache-2.0"
 
   livecheck do
@@ -46,5 +46,10 @@ class Spacebar < Formula
   test do
     assert_path_exists prefix/"Spacebar.app/Contents/MacOS/Spacebar"
     assert_path_exists prefix/"Spacebar.app/Contents/PlugIns/SpacebarPreview.appex/Contents/Info.plist"
+    assert_path_exists prefix/"Spacebar.app/Contents/Resources/AppIcon.icns"
+    assert_path_exists prefix/"Spacebar.app/Contents/Resources/Assets.car"
+
+    info_plist = prefix/"Spacebar.app/Contents/Info.plist"
+    assert_equal "AppIcon", shell_output("/usr/bin/plutil -extract CFBundleIconName raw #{info_plist}").strip
   end
 end
