@@ -10,7 +10,7 @@ Native Quick Look previews for code and Markdown on macOS 15 or later.
 brew install arcasilesgroup/tap/spacebar
 ```
 
-The formula downloads `Spacebar-0.1.0.zip` from [Spacebar's GitHub
+The formula downloads `Spacebar-0.1.1.zip` from [Spacebar's GitHub
 Releases](https://github.com/arcasilesgroup/spacebar/releases), checks its SHA-256 and
 installs `Spacebar.app` (with its embedded Quick Look extension) into Homebrew's prefix,
 for example `/opt/homebrew/opt/spacebar/Spacebar.app` on Apple silicon.
