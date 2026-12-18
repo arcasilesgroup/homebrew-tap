@@ -20,20 +20,19 @@ cask "spacebar" do
 
   postflight_steps do
     # The app is ad hoc signed and not notarized: remove the download's quarantine attribute
-    # so it opens with no Gatekeeper prompt, and register the embedded Quick Look extension.
+    # so it opens with no Gatekeeper prompt. Homebrew runs install steps in a sandbox where
+    # pluginkit cannot reach the system extension registry, so opening the app once
+    # registers the embedded Quick Look extension.
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Spacebar.app"]
-    run "/usr/bin/pluginkit",
-        args:         ["-a", "{{appdir}}/Spacebar.app/Contents/PlugIns/SpacebarPreview.appex"],
-        must_succeed: false
   end
 
   caveats <<~EOS
     Spacebar.app is installed at:
       #{appdir}/Spacebar.app
 
-    The postflight removed the download's quarantine attribute so Gatekeeper shows no warning,
-    and registered the embedded Quick Look extension. Open the app once to see its onboarding
-    window and refresh the registration if macOS has not picked it up yet:
+    The postflight removed the download's quarantine attribute so Gatekeeper shows no warning.
+    Open the app once so macOS registers the embedded Quick Look extension and to see its
+    onboarding window:
       open "#{appdir}/Spacebar.app"
 
     The onboarding window shows whether the extension is active, switched off or covered by

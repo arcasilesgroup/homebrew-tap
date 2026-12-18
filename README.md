@@ -19,7 +19,8 @@ Spacebar is licensed under Apache-2.0
 
 Because Spacebar is ad hoc signed and not notarized, the cask's postflight removes the
 download's `com.apple.quarantine` attribute so Gatekeeper shows no "unverified developer"
-warning, and registers the embedded Quick Look extension.
+warning. The postflight does not register the embedded Quick Look extension; open the app
+once after installing so macOS registers it.
 
 ### Migrating from the formula
 
@@ -34,8 +35,8 @@ brew install --cask arcasilesgroup/tap/spacebar
 
 ### Activate the Quick Look extension once
 
-The postflight registers the extension, so the app is ready to use. Opening it once shows
-the onboarding window and refreshes the registration if macOS has not picked it up yet:
+macOS registers the embedded Quick Look extension when the app is opened for the first
+time. That first launch also shows the onboarding window:
 
 ```sh
 open /Applications/Spacebar.app
