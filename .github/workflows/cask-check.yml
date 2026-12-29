@@ -1,0 +1,37 @@
+name: Cask check
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  cask:
+    name: Audit, install and remove the Spacebar cask
+    runs-on: macos-26
+    steps:
+      - name: Check out the tap
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Tap this checkout as arcasilesgroup/tap
+        run: brew tap arcasilesgroup/tap "$GITHUB_WORKSPACE"
+
+      - name: Trust the tap so Homebrew can load the cask
+        run: |
+          # Homebrew 5.1.15 and newer (May 2026) refuse to load casks from taps
+          # that are not trusted. Runner images carry different Homebrew versions,
+          # and older ones have no `brew trust` command, so probe for it first.
+          if brew trust --help >/dev/null 2>&1; then
+            brew trust --tap arcasilesgroup/tap
+          fi
+
+      - name: Audit the cask with Homebrew's own audit
+        run: brew audit --cask --strict arcasilesgroup/tap/spacebar
+
+      - name: Install the cask the way people do
+        run: brew install --cask arcasilesgroup/tap/spacebar
+
+      - name: Remove the cask again
+        run: brew uninstall --cask spacebar
